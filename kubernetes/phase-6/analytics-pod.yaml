@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: analytics-pod
+spec:
+  nodeSelector:
+    hardware: high-memory
+
+  tolerations:
+    - key: dedicated
+      operator: Equal
+      value: special
+      effect: NoSchedule
+
+  containers:
+    - name: analytics
+      image: nginx

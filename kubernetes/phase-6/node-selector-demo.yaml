@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: high-memory-pod
+spec:
+  nodeSelector:
+    hardware: high-memory
+  containers:
+    - name: nginx
+      image: nginx:latest
