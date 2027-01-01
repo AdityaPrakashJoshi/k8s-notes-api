@@ -17,4 +17,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Try reading the file
-        run: cat result.txt
+        run: cat test_file.txt
