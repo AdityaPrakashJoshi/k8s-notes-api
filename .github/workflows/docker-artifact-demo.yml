@@ -50,12 +50,12 @@ jobs:
       - name: Install Trivy
         uses: aquasecurity/setup-trivy@v0.2.3
 
-            - name: Scan Docker image
+      - name: Scan Docker image
         run: |
           trivy image \
             --severity HIGH,CRITICAL \
             --exit-code 1 \
             notes-api:ci
-            
+
       - name: Verify image
         run: docker images notes-api
