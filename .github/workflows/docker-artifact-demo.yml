@@ -1,0 +1,51 @@
+
+name: Docker Artifact Transfer Demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/Dockerfile
+          push: false
+          load: true
+          tags: notes-api:ci
+
+      - name: Save Docker image
+        run: docker save -o notes-api.tar notes-api:ci
+
+      - name: Upload Docker image
+        uses: actions/upload-artifact@v4
+        with:
+          name: notes-api-image
+          path: notes-api.tar
+          retention-days: 1
+
+  security:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Docker image
+        uses: actions/download-artifact@v4
+        with:
+          name: notes-api-image
+
+      - name: Load Docker image
+        run: docker load -i notes-api.tar
+
+      - name: Verify image
+        run: docker images notes-api
