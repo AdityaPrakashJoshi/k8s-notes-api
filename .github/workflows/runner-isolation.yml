@@ -1,0 +1,20 @@
+name: Runner isolation demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  create-file:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create a file
+        run: |
+          echo "This is a test file created by the workflow." > test_file.txt
+          cat test_file.txt
+
+  read-file:
+    needs: create-file
+    runs-on: ubuntu-latest
+    steps:
+      - name: Try reading the file
+        run: cat result.txt
