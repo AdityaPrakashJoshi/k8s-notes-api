@@ -11,10 +11,20 @@ jobs:
         run: |
           echo "This is a test file created by the workflow." > test_file.txt
           cat test_file.txt
+      - name: Upload file
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-file
+          path: test_file.txt
 
   read-file:
     needs: create-file
     runs-on: ubuntu-latest
     steps:
+      - name: Download file
+        uses: actions/download-artifact@v4
+        with:
+          name: test-file
+          path: .
       - name: Try reading the file
         run: cat test_file.txt
